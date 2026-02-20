@@ -7,9 +7,13 @@ from dataclasses import dataclass
 from itertools import chain
 from pathlib import Path
 
-import cv2
 import numpy as np
 import numpy.typing as npt
+
+try:
+    import cv2
+except ImportError:
+    cv2 = None  # type: ignore
 
 from supervision.classification.core import Classifications
 from supervision.dataset.formats.coco import (
@@ -33,7 +37,7 @@ from supervision.dataset.utils import (
     train_test_split,
 )
 from supervision.detection.core import Detections
-from supervision.utils.internal import warn_deprecated
+from supervision.utils.internal import ensure_cv2_installed, warn_deprecated
 from supervision.utils.iterables import find_duplicates
 
 
@@ -91,6 +95,7 @@ class DetectionDataset(BaseDataset):
 
     def _get_image(self, image_path: str) -> npt.NDArray[np.uint8]:
         """Assumes that image is in dataset."""
+        ensure_cv2_installed()
         if self._images_in_memory:
             return self._images_in_memory[image_path]
         image = cv2.imread(image_path)
@@ -693,6 +698,7 @@ class ClassificationDataset(BaseDataset):
 
     def _get_image(self, image_path: str) -> npt.NDArray[np.uint8]:
         """Assumes that image is in dataset."""
+        ensure_cv2_installed()
         if self._images_in_memory:
             return self._images_in_memory[image_path]
         image = cv2.imread(image_path)

@@ -48,6 +48,32 @@ You can install `supervision` in a
         [![license](https://img.shields.io/pypi/l/supervision)](../LICENSE.md)
         [![python-version](https://img.shields.io/pypi/pyversions/supervision)](https://badge.fury.io/py/supervision)
 
+        Supervision requires OpenCV. Choose the variant that best fits your needs:
+
+        ⚠️ **Important**: Only install one OpenCV variant at a time. The different `opencv-python` packages (standard, contrib, headless, etc.) are mutually exclusive and cannot coexist in the same environment.
+
+        ```bash
+        # Recommended for servers (no GUI)
+        pip install supervision[headless]
+        ```
+
+        ```bash
+        # For desktop applications (includes GUI support)
+        pip install supervision[desktop]
+        ```
+
+        ```bash
+        # For desktop with extra modules (e.g., CSRT tracker)
+        pip install supervision[desktop-contrib]
+        ```
+
+        ```bash
+        # For servers with extra modules (no GUI)
+        pip install supervision[headless-contrib]
+        ```
+
+        If you already have OpenCV installed:
+
         ```bash
         pip install supervision
         ```
@@ -60,7 +86,23 @@ You can install `supervision` in a
         [![python-version](https://img.shields.io/pypi/pyversions/supervision)](https://badge.fury.io/py/supervision)
 
         ```bash
-        poetry add supervision
+        # With headless OpenCV (recommended for servers)
+        poetry add supervision[headless]
+        ```
+
+        ```bash
+        # With desktop OpenCV (includes GUI)
+        poetry add supervision[desktop]
+        ```
+
+        ```bash
+        # For desktop with extra modules (e.g., CSRT tracker)
+        poetry add supervision[desktop-contrib]
+        ```
+
+        ```bash
+        # For servers with extra modules (no GUI)
+        poetry add supervision[headless-contrib]
         ```
 
     === "uv"
@@ -71,13 +113,35 @@ You can install `supervision` in a
         [![python-version](https://img.shields.io/pypi/pyversions/supervision)](https://badge.fury.io/py/supervision)
 
         ```bash
+        # With headless OpenCV (recommended for servers)
+        uv pip install supervision[headless]
+        ```
+
+        ```bash
+        # For desktop applications (includes GUI support)
+        uv pip install supervision[desktop]
+        ```
+
+        ```bash
+        # For desktop with extra modules (e.g., CSRT tracker)
+        uv pip install supervision[desktop-contrib]
+        ```
+
+        ```bash
+        # For servers with extra modules (no GUI)
+        uv pip install supervision[headless-contrib]
+        ```
+
+        If you already have OpenCV installed:
+
+        ```bash
         uv pip install supervision
         ```
 
         For uv projects:
 
         ```bash
-        uv add supervision
+        uv add supervision --extra headless
         ```
 
     === "rye"
@@ -88,7 +152,23 @@ You can install `supervision` in a
         [![python-version](https://img.shields.io/pypi/pyversions/supervision)](https://badge.fury.io/py/supervision)
 
         ```bash
-        rye add supervision
+        # With headless OpenCV (recommended for servers)
+        rye add supervision --features headless
+        ```
+
+        ```bash
+        # For desktop applications (includes GUI support)
+        rye add supervision --features desktop
+        ```
+
+        ```bash
+        # For desktop with extra modules (e.g., CSRT tracker)
+        rye add supervision --features desktop-contrib
+        ```
+
+        ```bash
+        # For servers with extra modules (no GUI)
+        rye add supervision --features headless-contrib
         ```
 
 !!! example "conda/mamba install"
