@@ -346,6 +346,7 @@ def save_coco_annotations(
     min_image_area_percentage: float = 0.0,
     max_image_area_percentage: float = 1.0,
     approximation_percentage: float = 0.75,
+    show_progress: bool = False,
 ) -> None:
     Path(annotation_path).parent.mkdir(parents=True, exist_ok=True)
     licenses = [
@@ -361,30 +362,36 @@ def save_coco_annotations(
     coco_categories = classes_to_coco_categories(classes=dataset.classes)
 
     image_id, annotation_id = 1, 1
-    for image_path, image, annotation in dataset:
-        image_height, image_width, _ = image.shape
-        image_name = f"{Path(image_path).stem}{Path(image_path).suffix}"
-        coco_image = {
-            "id": image_id,
-            "license": 1,
-            "file_name": image_name,
-            "height": image_height,
-            "width": image_width,
-            "date_captured": datetime.now().strftime("%m/%d/%Y,%H:%M:%S"),
-        }
+    with tqdm(
+        total=len(dataset),
+        desc="Saving COCO annotations",
+        disable=not show_progress,
+    ) as progress_bar:
+        for image_path, image, annotation in dataset:
+            image_height, image_width, _ = image.shape
+            image_name = f"{Path(image_path).stem}{Path(image_path).suffix}"
+            coco_image = {
+                "id": image_id,
+                "license": 1,
+                "file_name": image_name,
+                "height": image_height,
+                "width": image_width,
+                "date_captured": datetime.now().strftime("%m/%d/%Y,%H:%M:%S"),
+            }
 
-        coco_images.append(coco_image)
-        coco_annotation, annotation_id = detections_to_coco_annotations(
-            detections=annotation,
-            image_id=image_id,
-            annotation_id=annotation_id,
-            min_image_area_percentage=min_image_area_percentage,
-            max_image_area_percentage=max_image_area_percentage,
-            approximation_percentage=approximation_percentage,
-        )
+            coco_images.append(coco_image)
+            coco_annotation, annotation_id = detections_to_coco_annotations(
+                detections=annotation,
+                image_id=image_id,
+                annotation_id=annotation_id,
+                min_image_area_percentage=min_image_area_percentage,
+                max_image_area_percentage=max_image_area_percentage,
+                approximation_percentage=approximation_percentage,
+            )
 
-        coco_annotations.extend(coco_annotation)
-        image_id += 1
+            coco_annotations.extend(coco_annotation)
+            image_id += 1
+            progress_bar.update(1)
 
     annotation_dict = {
         "info": {},
